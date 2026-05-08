@@ -1,0 +1,26 @@
+public class EstadoAguardandoCliente implements EstadoChamado {
+    @Override
+    public void iniciarAtendimento(Chamado chamado) {
+        System.out.println("Não é iniciar o chamado com o chamado em aguardo ao cliente.");
+    }
+
+    @Override
+    public void aguardarCliente(Chamado chamado) {
+        System.out.println("Já está em aguardo ao cliente.");
+    }
+
+    @Override
+    public void responderCliente(Chamado chamado) {
+        chamado.setEstado(new EstadoEmAtendimento());
+    }
+
+    @Override
+    public void resolver(Chamado chamado) {
+        System.out.println("Não é possível resolver o chamado em aguardo ao cliente.");
+    }
+
+    @Override
+    public void cancelar(Chamado chamado) {
+        chamado.setEstado(new EstadoCancelado());
+    }
+}
